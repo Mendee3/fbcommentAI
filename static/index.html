@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reactions Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Internal Analytics</p>
+          <h1>Reactions</h1>
+          <p class="subtle">Facebook page engagement dashboard with 5-minute refresh and AI-ready review flow.</p>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-label">Sync status</div>
+          <div id="sync-status">Loading...</div>
+          <button id="sync-button" type="button">Run Sync</button>
+        </div>
+      </aside>
+      <main class="content">
+        <section class="summary-grid" id="summary-grid"></section>
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Latest posts</p>
+              <h2>Posts</h2>
+            </div>
+            <button id="refresh-button" type="button">Refresh</button>
+          </div>
+          <div id="posts" class="posts"></div>
+        </section>
+        <section class="detail-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Post detail</p>
+                <h2 id="detail-title">Select a post</h2>
+              </div>
+            </div>
+            <div id="post-detail" class="detail-body empty-state">Choose a post to inspect comments and AI analysis.</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Editable dictionary</p>
+                <h2>Dictionary</h2>
+              </div>
+            </div>
+            <form id="dictionary-form" class="dictionary-form">
+              <input name="entry_type" placeholder="Type: synonym" required />
+              <input name="source_phrase" placeholder="Phrase" required />
+              <input name="normalized_value" placeholder="Normalized value" />
+              <input name="sentiment_override" placeholder="Sentiment override" />
+              <input name="category_tag" placeholder="Category tag" />
+              <input name="created_by" placeholder="Updated by" />
+              <button type="submit">Add entry</button>
+            </form>
+            <div id="dictionary-list" class="dictionary-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

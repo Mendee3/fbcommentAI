@@ -1,57 +1,66 @@
 # FB Comment AI
 
-Analytics dashboard for Facebook Pages with:
+Internal Facebook Page analytics dashboard for `reactions`.
 
-- post-level reactions, comments, shares, and media quality data
-- automatic refresh every 5 minutes
-- AI summaries of how people react and what they write
-- editable dictionary for domain-specific language and team-specific patterns
-- PostgreSQL-backed storage for historical analysis and model features
+## Current Phase 1 scope
 
-## Proposed MVP
+- dashboard homepage for totals and latest posts
+- post drilldown for reactions, shares, comments, and AI summary slot
+- editable dictionary API and UI
+- PostgreSQL schema and bootstrap script
+- Meta sync endpoint and 5-minute sync loop hook
+- demo seed script for local verification before Meta credentials are added
 
-1. Connect one or more Facebook Pages through the Meta Graph API.
-2. Sync posts, reactions, comments, and share counts into PostgreSQL every 5 minutes.
-3. Show a dashboard with post cards, totals, and per-post drilldown.
-4. Generate AI summaries for each post:
-   - overall sentiment and reaction trend
-   - what people praise or dislike
-   - likely audience intent and recurring complaints
-   - basic quality scoring for video, image, and text
-5. Let admins edit a custom dictionary used during NLP preprocessing and reporting.
-6. Learn team/poster-specific behavior patterns from historical performance.
+## Project layout
 
-## Architecture
+- `app/`: Python web app, API routes, PostgreSQL access, Meta sync service
+- `db/schema.sql`: PostgreSQL schema
+- `static/`: dashboard frontend assets
+- `scripts/bootstrap_db.py`: applies the schema
+- `scripts/seed_demo.py`: inserts demo records
+- `scripts/run_server.py`: starts the web app
+- `scripts/run_sync_once.py`: runs one Meta sync cycle
+- `scripts/run_sync_loop.py`: runs sync every 5 minutes by default
+- `docs/architecture.md`: system design and next phases
 
-- `docs/architecture.md`: system design and implementation phases
-- `db/schema.sql`: PostgreSQL schema for the first version
-- `.env.example`: required configuration
+## Configuration
 
-## Important Dependencies
+Copy `.env.example` to `.env` and set at minimum:
 
-The current workspace is empty and the server does not currently have the Python packages needed for the app installed.
+- `POSTGRES_HOST`
+- `POSTGRES_PORT`
+- `POSTGRES_DB`
+- `POSTGRES_USER`
+- `POSTGRES_PASSWORD`
+- `APP_HOST`
+- `APP_PORT`
 
-At minimum, the build will need:
+For live Facebook sync, also set:
 
-- a backend framework such as FastAPI or Flask
-- a PostgreSQL driver
-- a scheduler for 5-minute sync jobs
-- a frontend app or server-rendered UI
-- Meta Graph API credentials
-- an AI model provider for summarization and classification
+- `META_PAGE_ID`
+- `META_PAGE_ACCESS_TOKEN`
 
-## What Is Needed From You
+## Run
 
-- Facebook Page access and Meta app credentials
-- confirmation of the AI provider you want to use
-- whether the dashboard is internal-only or multi-user with login/roles
-- sample business rules for the editable dictionary
-- definition of the "quality" score for video, image, and text
+From `/opt/fbcommentAI`:
 
-## Recommended Delivery Order
+```bash
+python3 scripts/bootstrap_db.py
+python3 scripts/seed_demo.py
+python3 scripts/run_server.py
+```
 
-1. Data sync and PostgreSQL schema
-2. Dashboard for totals and post drilldown
-3. AI summaries and media/text quality scoring
-4. Editable dictionary and retraining/reprocessing flow
-5. Historical behavior learning by poster/team/content type
+Then open `http://reactions:8000` or whichever host and port you configure.
+
+## Notes
+
+- The backend is built with Python standard library plus the `psql` CLI to avoid blocking on package installation.
+- AI text generation and media-quality scoring are represented in the schema and UI, but the actual model pipeline is the next implementation step.
+- The Meta sync flow is implemented as a real integration point, but it cannot run until valid Meta credentials are added.
+
+## Next implementation step
+
+1. Add real PostgreSQL credentials in `.env`
+2. Confirm Meta app and page token access
+3. Connect the app to `reactions` through your chosen process manager or reverse proxy
+4. Add the AI analysis pipeline and background job orchestration
